@@ -1,0 +1,36 @@
+﻿
+=== 1. Generic CRUD: creating categories ===
+  created: Categorie{id=1, nom='Informatique'}, Categorie{id=2, nom='Papeterie'}, Categorie{id=3, nom='Bureau'}
+  count = 3
+=== 2. Produits with ManyToOne ===
+  created: Produit{id=1, libelle='Clavier', prix=49.99}, Produit{id=2, libelle='Souris', prix=19.90}, Produit{id=3, 
+libelle='Stylo', prix=1.20}, Produit{id=4, libelle='Chaise', prix=89.00}
+=== 3. Named query: produits of Informatique ===
+  - Produit{id=1, libelle='Clavier', prix=49.99}
+  - Produit{id=2, libelle='Souris', prix=19.90}
+=== 4. Named query: libelle contains "ou" ===
+  - Produit{id=2, libelle='Souris', prix=19.90}
+=== 5. Criteria: prix between 10 and 60 ===
+  - Produit{id=1, libelle='Clavier', prix=49.99}
+  - Produit{id=2, libelle='Souris', prix=19.90}
+=== 6. Criteria: category Papeterie only ===
+  - Produit{id=3, libelle='Stylo', prix=1.20}
+=== 7. Pagination (2 per page) ===
+  page 1 -> [Clavier, Souris]
+  page 2 -> [Stylo, Chaise]
+=== 8. JOINED inheritance ===
+  all users:
+    Client{id=1, nom='Alice'}
+    Client{id=2, nom='Bob'}
+    Fournisseur{id=3, nom='TechDistrib'}
+  clients only: [Client{id=1, nom='Alice'}, Client{id=2, nom='Bob'}]
+  fournisseurs only: [Fournisseur{id=3, nom='TechDistrib'}]
+=== 9. Composite key: order with two lines ===
+  commande id = 1, lignes = 2
+    produit 1 x3
+    produit 3 x10
+=== 10. Turnover report per category (2024-06) ===
+  Informatique : 149.97
+  Papeterie : 12.00
+
+
